@@ -1,8 +1,14 @@
 import express from 'express';
 import mysql from 'mysql2';
-const app =express();
-const port=3000;
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const app = express();
+const port = 3000;
+
 app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));
 const db=mysql.createConnection({
     host:'localhost',
     user:'root',

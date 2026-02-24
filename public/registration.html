@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="registration.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="registration-container">
+        <div class="form-header">
+            <div class="header-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </div>
+            <h1>Create Account</h1>
+            <p>Join us today and start your journey</p>
+        </div>
+
+        <form id="registrationForm" class="registration-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName">
+                        <span class="label-icon">👤</span>
+                        First Name
+                        <span class="required">*</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="firstName" 
+                        name="firstName" 
+                        placeholder="Enter your first name"
+                        required
+                        minlength="2"
+                        maxlength="50"
+                        autocomplete="given-name"
+                    >
+                    <span class="validation-icon"></span>
+                    <div class="error-message"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">
+                        <span class="label-icon">👤</span>
+                        Last Name
+                        <span class="required">*</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="lastName" 
+                        name="lastName" 
+                        placeholder="Enter your last name"
+                        required
+                        minlength="2"
+                        maxlength="50"
+                        autocomplete="family-name"
+                    >
+                    <span class="validation-icon"></span>
+                    <div class="error-message"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">
+                    <span class="label-icon">✉️</span>
+                    Email Address
+                    <span class="required">*</span>
+                </label>
+                <div class="input-wrapper">
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="your.email@example.com"
+                        required
+                        autocomplete="email"
+                        pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+                    >
+                    <span class="validation-icon"></span>
+                </div>
+                <div class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">
+                    <span class="label-icon">📱</span>
+                    Phone Number
+                    <span class="required">*</span>
+                </label>
+                <input 
+                    type="tel" 
+                    id="phone" 
+                    name="phone" 
+                    placeholder="+1 (555) 000-0000"
+                    required
+                    pattern="[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}"
+                    autocomplete="tel"
+                >
+                <span class="validation-icon"></span>
+                <div class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">
+                    <span class="label-icon">🔒</span>
+                    Password
+                    <span class="required">*</span>
+                </label>
+                <div class="password-wrapper">
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        placeholder="Create a strong password"
+                        required
+                        minlength="8"
+                        maxlength="128"
+                    >
+                    <button type="button" class="toggle-password" aria-label="Toggle password visibility">
+                        <span class="eye-icon">👁️</span>
+                    </button>
+                </div>
+                <div class="password-strength">
+                    <div class="strength-bar">
+                        <div class="strength-fill"></div>
+                    </div>
+                    <span class="strength-text">Password strength</span>
+                </div>
+                <div class="password-requirements">
+                    <div class="requirement" data-requirement="length">
+                        <span class="requirement-icon">○</span>
+                        At least 8 characters
+                    </div>
+                    <div class="requirement" data-requirement="uppercase">
+                        <span class="requirement-icon">○</span>
+                        One uppercase letter
+                    </div>
+                    <div class="requirement" data-requirement="lowercase">
+                        <span class="requirement-icon">○</span>
+                        One lowercase letter
+                    </div>
+                    <div class="requirement" data-requirement="number">
+                        <span class="requirement-icon">○</span>
+                        One number
+                    </div>
+                    <div class="requirement" data-requirement="special">
+                        <span class="requirement-icon">○</span>
+                        One special character
+                    </div>
+                </div>
+                <div class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">
+                    <span class="label-icon">🔐</span>
+                    Confirm Password
+                    <span class="required">*</span>
+                </label>
+                <div class="password-wrapper">
+                    <input 
+                        type="password" 
+                        id="confirmPassword" 
+                        name="confirmPassword" 
+                        placeholder="Confirm your password"
+                        required
+                    >
+                    <button type="button" class="toggle-password" aria-label="Toggle password visibility">
+                        <span class="eye-icon">👁️</span>
+                    </button>
+                </div>
+                <span class="password-match"></span>
+                <div class="error-message"></div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="position">
+                        <span class="label-icon">💼</span>
+                        Position
+                        <span class="required">*</span>
+                    </label>
+                    <select id="position" name="position" required>
+                        <option value="" disabled selected>Select your position</option>
+                        <option value="developer">Developer</option>
+                        <option value="designer">Designer</option>
+                        <option value="manager">Manager</option>
+                        <option value="analyst">Analyst</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <span class="validation-icon"></span>
+                    <div class="error-message"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="gender">
+                        <span class="label-icon">⚧️</span>
+                        Gender
+                    </label>
+                    <select id="gender" name="gender">
+                        <option value="" disabled selected>Select gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                        <option value="prefer_not_to_say">Prefer not to say</option>
+                    </select>
+                    <span class="validation-icon"></span>
+                    <div class="error-message"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="dateOfBirth">
+                    <span class="label-icon">🎂</span>
+                    Date of Birth
+                </label>
+                <input 
+                    type="date" 
+                    id="dateOfBirth" 
+                    name="dateOfBirth"
+                    max=""
+                >
+                <div class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="address">
+                    <span class="label-icon">📍</span>
+                    Address
+                </label>
+                <input 
+                    type="text" 
+                    id="address" 
+                    name="address" 
+                    placeholder="Enter your street address"
+                    autocomplete="street-address"
+                >
+                <div class="error-message"></div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="city">
+                        <span class="label-icon">🏙️</span>
+                        City
+                    </label>
+                    <input 
+                        type="text" 
+                        id="city" 
+                        name="city" 
+                        placeholder="Enter city"
+                        autocomplete="address-level2"
+                    >
+                    <div class="error-message"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="country">
+                        <span class="label-icon">🌍</span>
+                        Country
+                    </label>
+                    <input 
+                        type="text" 
+                        id="country" 
+                        name="country" 
+                        placeholder="Enter country"
+                        autocomplete="country-name"
+                    >
+                    <div class="error-message"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="bio">
+                    <span class="label-icon">📝</span>
+                    Bio
+                </label>
+                <textarea 
+                    id="bio" 
+                    name="bio" 
+                    placeholder="Tell us about yourself..."
+                    rows="4"
+                    maxlength="500"
+                ></textarea>
+                <div class="character-count">
+                    <span id="bioCount">0</span>/500
+                </div>
+                <div class="error-message"></div>
+            </div>
+
+            <div class="form-group checkbox-group">
+                <label class="checkbox-label">
+                    <input 
+                        type="checkbox" 
+                        id="newsletter" 
+                        name="newsletter"
+                    >
+                    <span class="checkmark"></span>
+                    <span class="checkbox-text">Subscribe to newsletter for updates</span>
+                </label>
+            </div>
+
+            <div class="form-group checkbox-group">
+                <label class="checkbox-label">
+                    <input 
+                        type="checkbox" 
+                        id="terms" 
+                        name="terms"
+                        required
+                    >
+                    <span class="checkmark"></span>
+                    <span class="checkbox-text">
+                        I agree to the 
+                        <a href="#" class="link">Terms of Service</a> 
+                        and 
+                        <a href="#" class="link">Privacy Policy</a>
+                        <span class="required">*</span>
+                    </span>
+                </label>
+                <div class="error-message"></div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                <span class="btn-text">Create Account</span>
+                <span class="btn-icon">→</span>
+                <div class="btn-loading">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </button>
+
+            <div class="form-footer">
+                <p>Already have an account? <a href="#" class="link">Sign in</a></p>
+            </div>
+        </form>
+
+        <div class="success-message" id="successMessage">
+            <div class="success-icon">✓</div>
+            <h2>Account Created!</h2>
+            <p>Your account has been successfully created.</p>
+            <button type="button" class="btn-secondary" id="resetBtn">Create Another Account</button>
+        </div>
+    </div>
+
+    <script src="registration.js"></script>
+</body>
+</html>

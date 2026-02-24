@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Advanced Registration</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <form id="regForm" class="card" novalidate>
+      <h1>Create an account</h1>
+
+      <div class="row">
+        <label class="field">
+          <input id="fullname" name="fullname" required minlength="2" />
+          <span>Full name</span>
+        </label>
+
+        <label class="field">
+          <input id="username" name="username" required minlength="3" />
+          <span>Username</span>
+          <small class="hint" id="userHint"></small>
+        </label>
+      </div>
+
+      <div class="row">
+        <label class="field">
+          <input id="email" name="email" type="email" required />
+          <span>Email address</span>
+        </label>
+
+        <label class="field">
+          <input id="phone" name="phone" type="tel" />
+          <span>Phone (optional)</span>
+        </label>
+      </div>
+
+      <div class="row">
+        <label class="field">
+          <input id="password" name="password" type="password" required minlength="8" />
+          <span>Password</span>
+        </label>
+
+        <label class="field">
+          <input id="confirm" name="confirm" type="password" required />
+          <span>Confirm password</span>
+        </label>
+      </div>
+
+      <div class="meta">
+        <div class="password-row">
+          <div class="meter">
+            <div id="strength" aria-hidden="true"></div>
+          </div>
+          <button type="button" id="togglePwd" class="link">Show</button>
+        </div>
+
+        <label class="upload">
+          <input id="avatar" name="avatar" type="file" accept="image/*" />
+          <span>Upload avatar (optional)</span>
+          <img id="avatarPreview" alt="preview" />
+        </label>
+      </div>
+
+      <label class="checkbox">
+        <input id="terms" name="terms" type="checkbox" />
+        <span>I agree to the terms and privacy policy</span>
+      </label>
+
+      <div class="actions">
+        <button id="submitBtn" type="submit" disabled>Register</button>
+      </div>
+
+      <div id="result" class="result" aria-live="polite"></div>
+    </form>
+  </main>
+
+  <script src="js/form.js"></script>
+</body>
+</html>
